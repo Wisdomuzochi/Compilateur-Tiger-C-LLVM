@@ -1,0 +1,54 @@
+let
+  /* Read a positive integer from the standard input.
+     Returns -1 on error */
+  function read_unsigned() : int =
+    (
+      /* On déclare les variables locales à la fonction */
+      let
+        var c : string := ""
+        var result : int := 0
+        var is_valid : int := 1 /* 1=vrai, 0=faux */
+        
+        var ascii_0 : int := ord("0")
+        var ascii_9 : int := ord("9")
+        var ascii_nl : int := ord("\n")
+      in
+        (
+          /* Boucle jusqu'à \n ou fin de fichier */
+          while 1 do
+            (
+              c := getchar();
+              
+              if c = "" then /* Fin de fichier (EOF) */
+                break;
+
+              let var ascii_c := ord(c) in
+                if ascii_c = ascii_nl then /* Fin de ligne */
+                  break;
+                
+                /* Vérifie si c'est un chiffre */
+                if ascii_c >= ascii_0 & ascii_c <= ascii_9 then
+                  (
+                    /* On continue de calculer SEULEMENT si c'est toujours valide */
+                    if is_valid = 1 then
+                      result := (result * 10) + (ascii_c - ascii_0)
+                  )
+                else /* Ce n'est pas un chiffre */
+                  is_valid := 0
+              end
+            );
+          
+          /* Retourne le résultat ou -1 si on a vu un mauvais caractère */
+          if is_valid = 1 then
+            result
+          else
+            -1
+        )
+      end
+    )
+
+  var a : int := read_unsigned()
+in
+  print_int(a*2);
+  print("\n")
+end
